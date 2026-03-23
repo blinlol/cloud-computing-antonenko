@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: counter-app
+  labels:
+    app: counter-app
+spec:
+  restartPolicy: Always
+  containers:
+    - name: postgres
+      image: counter-db:latest
+      imagePullPolicy: Never
+      env:
+        - name: POSTGRES_DB
+          value: postgres
+        - name: POSTGRES_PASSWORD
+          value: postgres
+      ports:
+        - containerPort: 5432
+    - name: api
+      image: counter-api:latest
+      imagePullPolicy: Never
+      args:
+        - "-http-port=8080"
+        - "-db-host=127.0.0.1"
+        - "-db-port=5432"
+        - "-db-user=postgres"
+        - "-db-password=postgres"
+        - "-db-name=postgres"
+        - "-db-sslmode=disable"
+      ports:
+        - containerPort: 8080

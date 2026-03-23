@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS counter (
+    id INTEGER PRIMARY KEY,
+    value BIGINT NOT NULL
+);
+
+INSERT INTO counter (id, value)
+VALUES (1, 0)
+ON CONFLICT (id) DO NOTHING;
